@@ -1,0 +1,106 @@
+openapi: 3.0.0
+info:
+  title: Image to Text API
+  description: API for extracting text from images using Cloudinary's OCR capabilities
+  version: 1.0.0
+  contact:
+    name: API Support
+
+servers:
+  - url: http://localhost:3000
+    description: Local development server
+
+paths:
+  /api/extract-text:
+    post:
+      summary: Extract text from an image
+      description: Uploads an image to Cloudinary and extracts text using OCR
+      tags:
+        - Text Extraction
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - imageUrl
+              properties:
+                imageUrl:
+                  type: string
+                  format: uri
+                  description: URL of the image to extract text from
+                  example: https://example.com/image.jpg
+      responses:
+        '200':
+          description: Text successfully extracted
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  imageUrl:
+                    type: string
+                    description: URL of the processed image on Cloudinary
+                  extractedText:
+                    type: string
+                    description: Text extracted from the image
+        '400':
+          description: Invalid request parameters
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  errors:
+                    type: array
+                    items:
+                      type: object
+        '422':
+          description: Failed to extract text from image
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+
+  /health:
+    get:
+      summary: Health check endpoint
+      description: Returns the health status of the API
+      tags:
+        - Health
+      responses:
+        '200':
+          description: API is healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: OK
+
+components:
+  schemas:
+    TextExtractionResponse:
+      type: object
+      properties:
+        imageUrl:
+          type: string
+          description: URL of the processed image on Cloudinary
+        extractedText:
+          type: string
+          description: Text extracted from the image
